@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+</head>
+<body>
+
+    
+    <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="card p-4 shadow-sm" style="background-color: black;">
+          <h4 class="mb-4 text-center" style="color: white; padding-top: 10px; padding-bottom: 5px;">Login Page</h4>
+          <form action="" method="POST" style="background-color: black; padding: 5px;">
+
+            {% csrf_token %} 
+             
+            <div class="mb-3">
+              <label for="exampleInputEmail" class="form-label" style="color: white;;" >Username</label>
+              <input type="text" class="form-control" name="username" id="exampleInputEmail" placeholder="Enter username">
+            </div>
+            <div class="mb-3">
+              <label for="exampleInputPassword" class="form-label" style="color: white;">Password</label>
+              <input type="password" class="form-control" name="password" id="exampleInputPassword" placeholder="Enter password">
+            </div>
+            <div class="d-grid">
+
+                <p class="text-danger">{{error}}</p>
+              <button type="submit" class="btn btn-primary" style="background-color: black; margin: 5px;">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+    
+</body>
+</html>

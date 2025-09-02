@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 ">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg bg-dark">
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0 ">Add Customer</h4>
+                    <a href="/orders/all/customers/" class="btn btn-primary btn-sm">←Back</a>
+                </div>
+
+                <div class="card-body">
+                    <form action="" method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3 text-white">
+                            {{ customer_form.as_p }}
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 bg-primary">Add Customer</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

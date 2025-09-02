@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container my-5">
+  <div class="card bg-dark text-white shadow-lg">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">All Products</h4>
+      <a href="/inventory/products/add/" class="btn btn-primary btn-sm">+ Add Products</a>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle">
+          <thead>
+            <tr>
+                <th>Product name</th>
+                <th>Product code</th>
+                <th>Product price</th>
+                <th>Product gst</th>
+                <th>Food product</th>
+                <th>Picture</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for product in all_products %}
+            <tr>
+                <td>{{product.product_name}}</td>
+                <td>{{product.product_code}}</td>
+                <td>{{product.price}}</td>
+                <td>{{product.gst}}</td>
+                <td>{{product.food_product}}</td>
+                <td>
+                  {% if product.picture %}
+
+                  <img src="{{product.picture.url}}" alt="Thumnail" width="50px">
+
+                  {% else %}
+
+                  No picture
+
+                  {% endif %}
+                </td>
+              <td>
+                <a href="{% url 'product_update' product.id %}" class="btn btn-outline-info btn-sm">Update</a>
+              </td>
+              <td>
+                <a href="{% url 'product_delete' product.id %}" class="btn btn-outline-danger btn-sm">Delete</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<p style="padding: 15px;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab fugiat nisi facilis non sed vero saepe ex cum error illo, dolorum voluptates, totam suscipit unde natus rem rerum aperiam voluptatem earum, minus repellendus officia sit reprehenderit omnis. At qui eligendi unde corrupti quo vitae assumenda harum, placeat dolorem veniam magnam?</p>
+
+{% endblock %}

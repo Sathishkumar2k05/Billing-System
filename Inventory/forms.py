@@ -1,0 +1,20 @@
+#from django.forms import ModelForm
+from django import forms
+
+from .models import *
+
+class Product_Form(forms.ModelForm):
+
+    class Meta:
+
+        model = Product
+        fields =('__all__')
+
+        widgets={
+            'product_name':forms.TextInput(attrs={'class':'form-control','placeholder':'Enter product name'}),
+            'product_code':forms.TextInput(attrs={'class':'form-control','placeholder':'Enter product code'}),
+            'price':forms.NumberInput(attrs={'class':'form-control'}),
+            'gst':forms.NumberInput(attrs={'class':'form-control'}),
+            'picture':forms.FileInput(attrs={'class':'form-control'}),
+        }
+

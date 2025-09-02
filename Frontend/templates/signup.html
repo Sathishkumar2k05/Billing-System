@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+</head>
+<body>
+
+    
+    <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="card p-4 shadow-sm" style="background-color: black;">
+          <h4 class="mb-4 text-center" style="color: white; padding-top: 10px; padding-bottom: 5px;">Signup Page</h4> 
+          <a href="/orders/orders/" class="btn btn-primary btn-sm text-end bi bi-arrow-left">←Back</a>
+          <form action="" method="POST" style="background-color: black; padding: 5px;">
+
+            {% csrf_token %} 
+
+            <div class="mb-3">
+              <label for="exampleInputEmail" class="form-label" style="color: white;;" >Username</label>
+              <input type="text" class="form-control" name="username" id="exampleInputEmail" placeholder="Enter username" required>
+            </div>
+
+            <p class="text-danger">{{error}}</p>
+
+            <div class="mb-3">
+              <label for="exampleInputPassword" class="form-label" style="color: white;">Password</label>
+              <input type="password" class="form-control" name="password" id="exampleInputPassword" placeholder=" Enter password" required>
+            </div>
+            <div class="mb-3">
+              <label for="exampleInputEmail" class="form-label" style="color: white;;" >First Name</label>
+              <input type="text" class="form-control" name="first_name" id="exampleInputEmail" placeholder="Enter firstname" required>
+            </div>
+            <div class="mb-3">
+              <label for="exampleInputEmail" class="form-label" style="color: white;;" >Last Name</label>
+              <input type="text" class="form-control" name="last_name" id="exampleInputEmail" placeholder="Enter lastname" required>
+            </div>
+            <div class="mb-3">
+              <label for="exampleInputEmail" class="form-label" style="color: white;;" >Email Address</label>
+              <input type="text" class="form-control" name="email_address" id="exampleInputEmail" placeholder="Enter email" required>
+            </div>
+            <div class="mb-3">
+              <label for="exampleInputEmail" class="form-label" style="color: white;;" >Age</label>
+              <input type="text" class="form-control" name="age" id="exampleInputEmail" placeholder="Enter age" required>
+            </div>
+            <div class="mb-3">
+              <label for="user" class="form-label" style="color: white;;" >User Role</label>
+              <select type="text" class="form-control" name="user_role" id="exampleInputEmail" placeholder="Enter user role" required>
+              <option value="0">Admin</option>
+              <option value="1">Manager</option>
+              <option value="2">Employee</option>
+              </select>
+            </div>
+            <div class="d-grid">
+
+              <button type="submit" class="btn btn-primary" style="background-color: black; margin: 5px;">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+    
+</body>
+</html>

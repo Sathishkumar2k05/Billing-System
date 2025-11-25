@@ -11,8 +11,6 @@ class ProductsAddView(LoginRequiredMixin,View):
 
     def get(self,request):
 
-        print("from classbased get")
-
         context = {
             'product_form':Product_Form()
         }

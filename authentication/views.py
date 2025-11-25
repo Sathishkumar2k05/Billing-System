@@ -26,7 +26,7 @@ def LoginPage(request):
 
             if user.role == 0:
                 
-                return redirect('/orders/all/customers/')
+                return redirect('/customer/all/customers/')
             
             elif user.role == 2:
 

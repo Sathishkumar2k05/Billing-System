@@ -2,73 +2,30 @@ from django.shortcuts import render,redirect
 from .models import *
 from .forms import *
 from django.contrib.auth.decorators import login_required
+from django.views import View
 
-@login_required(login_url='/')
-def CustomerList(request):
 
-    context = {
-        "all_customers": Customer.objects.all()
-    }
+class OrdersListView(View):
 
-    return render(request, 'customers.html',context)
+    def get(self, request):
 
-@login_required(login_url='/')
-def CustomerAdd(request):
+        context = {
+            'all_orders':Orders.objects.all()
+        }
 
-    context = {
-        'customer_form':Customer_Form()
-    }
+        return render(request, 'orders.html', context)
+    
+class OrdersAddView(View):
 
-    if request.method == 'POST':
+    def get(self, request):
 
-        customer_form = Customer_Form(request.POST)
+        context={
+            'order_form' : Orders_Form()
+        }
 
-        if customer_form.is_valid():
-
-            customer_form.save()
-
-        return redirect('/orders/all/customers/')
-
-    return render(request,'customers_add.html',context)
-
-@login_required(login_url='/')
-def CustomerDelete(request,id):
-
-    selected_customer = Customer.objects.get(id = id)
-
-    selected_customer.delete()
-
-    return redirect('/orders/all/customers/')
-
-@login_required(login_url='/')
-def CustomerUpdate(request,id):
-
-    selected_customer = Customer.objects.get(id = id)
-
-    context = {
-        "customer_form" : Customer_Form(instance=selected_customer)
-    }
-
-    if request.method == 'POST':
-
-        customer_form = Customer_Form(request.POST,instance=selected_customer)
-
-        if customer_form.is_valid():
-
-            customer_form.save()
-
-            return redirect('/orders/all/customers/')
-
-    return render(request, 'customers_add.html',context)
-
-@login_required(login_url='/')
-def OrdersAdd(request):
-
-    context={
-        'order_form' : Orders_Form()
-    }
-
-    if request.method =='POST':
+        return render(request,'orders_add.html',context)
+    
+    def post(self, request):
 
         selected_product = Product.objects.get(id=request.POST['product_reference'])
 
@@ -84,37 +41,20 @@ def OrdersAdd(request):
         new_order.save()
 
         return redirect('/orders/orders/')
+    
+class OrdersUpdateView(View):
 
-    return render(request,'orders_add.html',context)
+    def get(self, request, id):
 
-@login_required(login_url='/')
-def OrdersList(request):
+        order = Orders.objects.get(id=id)
 
-    context = {
-        'all_orders':Orders.objects.all()
-    }
+        context={
+            'order_form':Orders_Form(instance=order)
+        }
 
-    return render(request,'orders.html',context)
-
-@login_required(login_url='/')
-def OrdersDelete(request,id):
-
-    order = Orders.objects.get(id=id)
-
-    order.delete()
-
-    return redirect('/orders/orders/')
-
-@login_required(login_url='/')
-def OrdersUpdate(request,id):
-
-    order = Orders.objects.get(id=id)
-
-    context={
-        'order_form':Orders_Form(instance=order)
-    }
-
-    if request.method =='POST':
+        return render(request,'orders_add.html',context)
+    
+    def post(self, request, id):
 
         selected_product = Product.objects.get(id=request.POST['product_reference'])
 
@@ -130,5 +70,13 @@ def OrdersUpdate(request,id):
         product_reference_id=request.POST['product_reference'],order_number=request.POST['order_number'],order_date=request.POST['order_date'],quantity= request.POST['quantity'],amount = amount,gst_amount = gst_amount,bill_amount = bill_amount)
 
         return redirect('/orders/orders/')
+    
+class OrdersDeleteView(View):
 
-    return render(request,'orders_add.html',context)
+    def get(self, request, id):
+
+        order = Orders.objects.get(id=id)
+
+        order.delete()
+
+        return redirect('/orders/orders/')

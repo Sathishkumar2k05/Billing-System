@@ -1,18 +1,10 @@
 from django.db import models
 from Inventory.models import *
+from Customer.models import *
 
-class Customer(models.Model):
-
-    customer_name=models.CharField(max_length=200, null=True)
-    customer_since=models.DateField(null=True)
-
-    def __str__(self):
-
-        return self.customer_name
-    
 class Orders(models.Model):
 
-    customer_reference = models.ForeignKey(Customer, on_delete=models.CASCADE,null=True)
+    customer_reference = models.ForeignKey(Customer, on_delete=models.SET_NULL,null=True)
     product_reference = models.ForeignKey(Product, on_delete=models.SET_NULL,null=True)
     order_number = models.CharField(max_length=30, null=True)
     order_date = models.DateField(null=True)

@@ -8,6 +8,19 @@
     {% bootstrap_css %}
     {% bootstrap_javascript %}
 </head>
+<style>
+  .btn{
+    display: inline-block; 
+    width: 70px; 
+    padding: 5px 5px 5px 5px; 
+    background: blue; color: white; 
+    border-radius: 8px;
+    color: white;
+  }
+  .btn:hover{
+    background: rgb(37, 37, 240);
+  }
+</style>
 <body>
 
     
@@ -16,7 +29,7 @@
       <div class="col-lg-6">
         <div class="card p-4 shadow-sm" style="background-color: rgb(20, 19, 19);">
           <h4 class="mb-4 text-center" style="color: white; padding-top: 10px; padding-bottom: 5px;">Signup Page</h4> 
-          <a href="/orders/orders/" class="btn btn-primary btn-sm text-end bi bi-arrow-left">←Back</a>
+          <a href="/orders/orders/" class="btn">←Back</a>
           <form action="" method="POST" style="background-color: rgb(20, 19, 19); padding: 5px;">
 
             {% csrf_token %} 

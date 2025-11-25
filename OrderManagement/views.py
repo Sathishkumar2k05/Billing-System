@@ -1,11 +1,11 @@
 from django.shortcuts import render,redirect
 from .models import *
 from .forms import *
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views import View
 
 
-class OrdersListView(View):
+class OrdersListView(LoginRequiredMixin, View):
 
     def get(self, request):
 
@@ -15,7 +15,7 @@ class OrdersListView(View):
 
         return render(request, 'orders.html', context)
     
-class OrdersAddView(View):
+class OrdersAddView(LoginRequiredMixin, View):
 
     def get(self, request):
 
@@ -42,7 +42,7 @@ class OrdersAddView(View):
 
         return redirect('/orders/orders/')
     
-class OrdersUpdateView(View):
+class OrdersUpdateView(LoginRequiredMixin, View):
 
     def get(self, request, id):
 
@@ -71,7 +71,7 @@ class OrdersUpdateView(View):
 
         return redirect('/orders/orders/')
     
-class OrdersDeleteView(View):
+class OrdersDeleteView(LoginRequiredMixin, View):
 
     def get(self, request, id):
 
